@@ -1,0 +1,101 @@
+{
+  "entities": {
+    "UserProfile": {
+      "title": "UserProfile",
+      "description": "Private authenticated traveler profile stored strictly per user.",
+      "type": "object",
+      "properties": {
+        "uid": {
+          "type": "string",
+          "description": "Firebase Auth UID matching the document ID.",
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "displayName": {
+          "type": "string",
+          "description": "Traveler display name.",
+          "maxLength": 120
+        },
+        "photoURL": {
+          "type": "string",
+          "description": "Profile avatar URL.",
+          "maxLength": 500
+        },
+        "email": {
+          "type": "string",
+          "description": "Traveler email address (PII, owner-only).",
+          "maxLength": 200
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time",
+          "description": "Server creation timestamp."
+        },
+        "updatedAt": {
+          "type": "string",
+          "format": "date-time",
+          "description": "Server update timestamp."
+        }
+      },
+      "required": ["uid", "displayName", "email", "createdAt", "updatedAt"]
+    },
+    "SavedItinerary": {
+      "title": "SavedItinerary",
+      "description": "A user-owned DriftCanvas itinerary with bounded stops and spontaneity preference.",
+      "type": "object",
+      "properties": {
+        "ownerId": {
+          "type": "string",
+          "description": "Owner Firebase Auth UID.",
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "title": {
+          "type": "string",
+          "description": "Editorial trip title.",
+          "minLength": 1,
+          "maxLength": 120
+        },
+        "summary": {
+          "type": "string",
+          "description": "Short trip mood summary.",
+          "maxLength": 600
+        },
+        "chaosLevel": {
+          "type": "integer",
+          "description": "Spontaneity dial value between 0 and 100."
+        },
+        "stops": {
+          "type": "array",
+          "description": "Bounded array of up to 24 pinned destination stops."
+        },
+        "notes": {
+          "type": "string",
+          "description": "Optional traveler notes.",
+          "maxLength": 1000
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time",
+          "description": "Server creation timestamp."
+        },
+        "updatedAt": {
+          "type": "string",
+          "format": "date-time",
+          "description": "Server update timestamp."
+        }
+      },
+      "required": ["ownerId", "title", "summary", "chaosLevel", "stops", "notes", "createdAt", "updatedAt"]
+    }
+  },
+  "firestore": {
+    "/users/{userId}": {
+      "schema": { "$ref": "#/entities/UserProfile" },
+      "description": "Owner-only private user profile document."
+    },
+    "/itineraries/{itineraryId}": {
+      "schema": { "$ref": "#/entities/SavedItinerary" },
+      "description": "Cloud-saved DriftCanvas itineraries owned by individual authenticated travelers."
+    }
+  }
+}

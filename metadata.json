@@ -1,0 +1,6 @@
+{
+  "name": "DriftCanvas",
+  "description": "An editorial AI travel-planning moodboard with a live visual stage, interactive route map, spontaneity dial, and cloud-saved itineraries.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}

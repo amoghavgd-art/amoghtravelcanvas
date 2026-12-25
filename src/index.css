@@ -1,0 +1,142 @@
+@import "tailwindcss";
+@import "leaflet/dist/leaflet.css";
+
+@theme {
+  --font-serif: "Playfair Display", Georgia, serif;
+  --font-sans: "Plus Jakarta Sans", system-ui, -apple-system, sans-serif;
+  --font-mono: "IBM Plex Mono", ui-monospace, monospace;
+  --color-alabaster: #FAF9F6;
+  --color-linen: #F2EEE7;
+  --color-ink: #1A1A1A;
+  --color-muted: #665F56;
+  --color-terracotta: #E05A47;
+  --color-terracotta-dark: #C84836;
+  --color-hairline: #E5DFD5;
+}
+
+@layer base {
+  html,
+  body,
+  #root {
+    height: 100%;
+    background-color: #FAF9F6;
+    color: #1A1A1A;
+    font-family: var(--font-sans);
+  }
+
+  /* Custom refined range slider for Spontaneity Dial */
+  input[type="range"].chaos-slider {
+    -webkit-appearance: none;
+    appearance: none;
+    height: 3px;
+    border-radius: 9999px;
+    outline: none;
+    cursor: pointer;
+  }
+
+  input[type="range"].chaos-slider::-webkit-slider-thumb {
+    -webkit-appearance: none;
+    appearance: none;
+    width: 16px;
+    height: 16px;
+    border-radius: 9999px;
+    background: #E05A47;
+    border: 2.5px solid #FAF9F6;
+    box-shadow: 0 1px 4px rgba(26, 26, 26, 0.28);
+    transition: transform 150ms cubic-bezier(0.16, 1, 0.3, 1);
+  }
+
+  input[type="range"].chaos-slider::-webkit-slider-thumb:hover {
+    transform: scale(1.18);
+  }
+
+  input[type="range"].chaos-slider::-moz-range-thumb {
+    width: 16px;
+    height: 16px;
+    border-radius: 9999px;
+    background: #E05A47;
+    border: 2.5px solid #FAF9F6;
+    box-shadow: 0 1px 4px rgba(26, 26, 26, 0.28);
+    transition: transform 150ms cubic-bezier(0.16, 1, 0.3, 1);
+  }
+
+  /* Editorial scrollbar styling */
+  .editorial-scroll::-webkit-scrollbar {
+    width: 5px;
+    height: 5px;
+  }
+
+  .editorial-scroll::-webkit-scrollbar-track {
+    background: transparent;
+  }
+
+  .editorial-scroll::-webkit-scrollbar-thumb {
+    background: rgba(26, 26, 26, 0.14);
+    border-radius: 9999px;
+  }
+
+  .editorial-scroll::-webkit-scrollbar-thumb:hover {
+    background: rgba(26, 26, 26, 0.28);
+  }
+}
+
+/* Custom Leaflet editorial styling */
+.leaflet-container {
+  font-family: var(--font-sans) !important;
+  background: #F2EEE7 !important;
+}
+
+.leaflet-popup-content-wrapper {
+  border-radius: 14px !important;
+  background: #FAF9F6 !important;
+  color: #1A1A1A !important;
+  box-shadow: 0 12px 32px rgba(26, 26, 26, 0.16) !important;
+  border: 1px solid rgba(26, 26, 26, 0.08) !important;
+  padding: 0 !important;
+  overflow: hidden;
+}
+
+.leaflet-popup-content {
+  margin: 0 !important;
+  width: 240px !important;
+}
+
+.leaflet-popup-tip {
+  background: #FAF9F6 !important;
+}
+
+.leaflet-control-zoom {
+  border: 1px solid rgba(26, 26, 26, 0.12) !important;
+  box-shadow: 0 4px 16px rgba(26, 26, 26, 0.08) !important;
+  border-radius: 12px !important;
+  overflow: hidden;
+}
+
+.leaflet-control-zoom a {
+  background: rgba(250, 249, 246, 0.92) !important;
+  color: #1A1A1A !important;
+  backdrop-filter: blur(8px);
+  border-bottom: 1px solid rgba(26, 26, 26, 0.08) !important;
+}
+
+.leaflet-control-zoom a:hover {
+  background: #FFFFFF !important;
+  color: #E05A47 !important;
+}
+
+.leaflet-control-attribution {
+  background: rgba(250, 249, 246, 0.78) !important;
+  backdrop-filter: blur(6px);
+  font-size: 10px !important;
+  color: #665F56 !important;
+  border-top-left-radius: 8px;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    transition-duration: 0.01ms !important;
+  }
+}
